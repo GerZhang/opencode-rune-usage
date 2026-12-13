@@ -4,12 +4,12 @@
 
 **Session statistics, an OpenCode Go quota chip, and a usage report with charts inside OpenCode (Rune).**
 
-*A native Rune plugin (JavaScript, with a Luau tree for older builds). Not the small built-in Usage dialog.*
+*A native Rune plugin (JavaScript). Not the small built-in Usage dialog.*
 
 [![CI](https://github.com/anak1n-twelf/opencode-rune-usage/actions/workflows/ci.yml/badge.svg)](https://github.com/anak1n-twelf/opencode-rune-usage/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![OpenCode Rune](https://img.shields.io/badge/OpenCode%20Rune-1.13-6f42c1)](https://github.com/anomalyco/opencode-rune)
-[![JavaScript + Luau](https://img.shields.io/badge/language-JavaScript%20%2B%20Luau-4b36b1)](#development)
+[![JavaScript](https://img.shields.io/badge/language-JavaScript-4b36b1)](#development)
 
 [Features](#feature-tour) · [Install](#installation) · [Documentation](#documentation) · [Privacy](#privacy) · [Español](README.es.md)
 
@@ -67,9 +67,8 @@ The built-in **View usage** command still owns the modal with budgets, callouts 
 
 ### Requirements
 
-- **Official OpenCode (Rune).** Current builds (dev-1391 and later) run JavaScript plugins and load `init.js`; older
-  Luau builds with contract 1.13 or newer load `init.luau`. The manifest declares `1.13` and names no entry, so each
-  build picks its own language.
+- **Official OpenCode (Rune).** Current builds (dev-1391 and later) run JavaScript plugins and load `init.js`. The
+  manifest declares `1.13` and names no entry. The `.luau` tree was removed on 2026-12-08.
 - A connected OpenCode server. Go windows need an OpenCode Go subscription. The Console chart needs an optional usage-read key.
 - No Node.js build for the plugin itself. `node scripts/check.mjs` only checks this repository.
 
@@ -119,7 +118,7 @@ Settings → Usage              OpenCode server (local)
 https://opencode.ai/console/api/v2/usage/export
 ```
 
-`init.js` registers the header chips, the Settings page, the side panel and the commands. `report.js` draws the report. `chart.js` builds the area chart. `console.js` reads the export. `limits.js` reads the Go windows. Each `.js` module has a `.luau` twin with the same name for older Luau builds.
+`init.js` registers the header chips, the Settings page, the side panel and the commands. `report.js` draws the report. `chart.js` builds the area chart. `console.js` reads the export. `limits.js` reads the Go windows.
 
 ## Development
 
@@ -127,7 +126,7 @@ https://opencode.ai/console/api/v2/usage/export
 node scripts/check.mjs
 ```
 
-That checks the manifest, both entry points, `icons/usage.svg`, and that every `f.t("…")` key in the `.js` and `.luau` sources exists in `locales/en.json` and `locales/es.json`. There are no automated UI tests. Point Rune at the folder with `--plugin-dir`, or use the profile junction, and look at the app.
+That checks the manifest, the entry point, `icons/usage.svg`, and that every `f.t("…")` key in the JavaScript sources exists in `locales/en.json` and `locales/es.json`. There are no automated UI tests. Point Rune at the folder with `--plugin-dir`, or use the profile junction, and look at the app.
 
 ## Documentation
 

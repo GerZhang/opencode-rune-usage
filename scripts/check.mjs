@@ -10,9 +10,8 @@ for (const field of ["id = ", "name = ", "version = ", "contract = ", "descripti
   if (!manifest.includes(field)) fail.push(`plugin.toml is missing ${field.trim()}`);
 }
 if (!manifest.includes('id = "go-usage"')) fail.push('plugin.toml id must stay "go-usage"');
-// Current Rune loads init.js; older Luau builds load init.luau. Both trees ship.
+// Current Rune loads init.js. The .luau tree was removed on 2026-12-08; JavaScript is the only tree.
 if (!existsSync(join(root, "init.js"))) fail.push("init.js is missing");
-if (!existsSync(join(root, "init.luau"))) fail.push("init.luau is missing");
 if (!existsSync(join(root, "icons", "usage.svg"))) fail.push("icons/usage.svg is missing");
 
 function sourceFiles(dir) {
@@ -22,7 +21,7 @@ function sourceFiles(dir) {
     if (statSync(path).isDirectory()) {
       if (name === "node_modules" || name === ".git" || name === "scripts") continue;
       out.push(...sourceFiles(path));
-    } else if (name.endsWith(".luau") || name.endsWith(".js")) out.push(path);
+    } else if (name.endsWith(".js")) out.push(path);
   }
   return out;
 }

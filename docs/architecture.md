@@ -2,9 +2,8 @@
 
 The plugin is one window half, `plugin.defineWindow` in `init.js`. There is no app half and no Rust.
 
-Current official Rune (dev-1391 and later) runs JavaScript plugins (Psychoscript, CommonJS) and loads `init.js`. Each
-`.js` module has a `.luau` twin with the same name, which older Luau builds load instead. The JavaScript tree is the
-one that moves forward.
+Current official Rune (dev-1391 and later) runs JavaScript plugins (Psychoscript, CommonJS) and loads `init.js`.
+The `.luau` tree was removed on 2026-12-08; the JavaScript tree is the only one.
 
 | File | Role |
 | --- | --- |
@@ -17,7 +16,6 @@ one that moves forward.
 | `sessionstats.js` | Per-session turns, steps and tokens per second |
 | `model.js` | Small shared model helpers |
 | `util.js` | `f.t`, compact numbers, currency |
-| `*.luau` | The same modules for older Luau builds |
 | `locales/en.json`, `locales/es.json` | Every user-facing string |
 | `icons/usage.svg` | Bar icon for the Settings page and the side panel |
 

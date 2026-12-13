@@ -4,7 +4,7 @@
 
 **Estadísticas de la sesión, la cuota de OpenCode Go y un informe con gráfico, dentro de OpenCode (Rune).**
 
-*Un plugin nativo de Rune (JavaScript, con un árbol Luau para builds antiguas). No es el diálogo corto que ya trae la app.*
+*Un plugin nativo de Rune (JavaScript). No es el diálogo corto que ya trae la app.*
 
 [English](README.md) · [Funciones](docs/features.md) · [Instalación](docs/installation.md) · [Privacidad](docs/privacy.md)
 
@@ -37,7 +37,7 @@ $dir = "$env:APPDATA\rune-opencode\plugins\go-usage"
 git clone https://github.com/anak1n-twelf/opencode-rune-usage.git "$dir"
 ```
 
-Hace falta OpenCode (Rune) oficial: las builds actuales (dev-1391 y posteriores) cargan `init.js`; las builds Luau antiguas con contrato 1.13 o posterior cargan `init.luau`. Si esa carpeta ya es un junction de desarrollo, actualiza ese checkout con git. No clones una segunda copia encima.
+Hace falta OpenCode (Rune) oficial: las builds actuales (dev-1391 y posteriores) cargan `init.js`. El árbol `.luau` se retiró el 2026-12-08. Si esa carpeta ya es un junction de desarrollo, actualiza ese checkout con git. No clones una segunda copia encima.
 
 ## Licencia
 

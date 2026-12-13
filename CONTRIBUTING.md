@@ -32,9 +32,9 @@ Copy or symlink the folder into your Rune user plugin directory and reload Rune.
 
 ## Style
 
-- `--!strict` Luau. No DOM, CSS, JS or Solid/React patterns.
+- JavaScript (Psychoscript/CommonJS). No DOM, CSS or Solid/React patterns.
 - Build `ui.*` nodes only inside a real render; use `view:Memo` with `changed:Version()` in the key.
-- `require("@self/mod")` from `init.luau` and `require("./mod")` from other modules.
+- `require("./mod")` relative to the module that requires it.
 - Official icon names and semantic color tokens. `icons/usage.svg` is the bar mark, because the app set has no chart icon.
 - All user-facing strings go through `f.t` (the host `I18n:T`) with `{{placeholder}}` keys, present in both catalogs.
 - Comments explain why, not what.
