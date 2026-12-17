@@ -13,3 +13,5 @@ Use one load path. Either the profile junction under the Rune plugins directory,
 Make every change in the `.js` module. There is no `.luau` twin.
 
 The manifest contract is `1.13`. Newer hosts still load it. Slots that official Rune does not provide (`sidebar.footer`, the titlebar icon variant) are probed at runtime and skipped.
+
+`plugin.toml` declares `capabilities = ["network", "process"]`: `network` for the Console export over HTTPS and `process` for the PowerShell child that encrypts and decrypts the Console key with Windows DPAPI. Rune 1.1.1 default-denies undeclared privileged capabilities.

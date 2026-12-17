@@ -8,7 +8,7 @@
 
 [![CI](https://github.com/anak1n-twelf/opencode-rune-usage/actions/workflows/ci.yml/badge.svg)](https://github.com/anak1n-twelf/opencode-rune-usage/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![OpenCode Rune](https://img.shields.io/badge/OpenCode%20Rune-1.13-6f42c1)](https://github.com/anomalyco/opencode-rune)
+[![OpenCode Rune](https://img.shields.io/badge/OpenCode%20Rune-contract%201.13-6f42c1)](https://github.com/anomalyco/opencode-rune)
 [![JavaScript](https://img.shields.io/badge/language-JavaScript-4b36b1)](#development)
 
 [Features](#feature-tour) · [Install](#installation) · [Documentation](#documentation) · [Privacy](#privacy) · [Español](README.es.md)
@@ -68,7 +68,8 @@ The built-in **View usage** command still owns the modal with budgets, callouts 
 ### Requirements
 
 - **Official OpenCode (Rune).** Current builds (dev-1391 and later) run JavaScript plugins and load `init.js`. The
-  manifest declares `1.13` and names no entry. The `.luau` tree was removed on 2026-12-08.
+  manifest declares `1.13` and names no entry. The `.luau` tree was removed on 2026-12-08. Since 0.2.4, `plugin.toml`
+  declares the `network` and `process` capabilities that Rune 1.1.1 requires.
 - A connected OpenCode server. Go windows need an OpenCode Go subscription. The Console chart needs an optional usage-read key.
 - No Node.js build for the plugin itself. `node scripts/check.mjs` only checks this repository.
 
