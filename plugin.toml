@@ -1,6 +1,6 @@
 #:schema ./plugin.schema.json
 id = "go-usage"
-name = "Go usage+"
+name = "Go 用量+"
 version = "0.2.4"
 # 1.13: the sidebar.footer slot is not in official Rune and is probed at runtime; every other API is gated on ctx.contract.
 contract = "1.13"
@@ -8,7 +8,7 @@ contract = "1.13"
 # network; Process (PowerShell DPAPI for the stored Console key) needs process. Server reads,
 # stores and UI services need none.
 capabilities = ["network", "process"]
-description = "Session statistics and a Go quota chip in the session header, and a usage report with charts, the Console export and display options."
+description = "在会话标题栏显示会话统计和 Go 配额标签，并提供带图表的用量报告、Console 导出和显示选项。"
 
 [[stores]]
 name = "displayPreferences"

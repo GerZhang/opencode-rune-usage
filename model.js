@@ -182,19 +182,19 @@ M.chipReadings = function chipReadings(windows) {
 // "3h 12m", "2d 4h", "45m", "<1m".
 M.duration = function duration(ms) {
   if (ms < 60_000) {
-    return "<1m";
+    return "<1 分钟";
   }
   const minutes = Math.floor(ms / 60_000 + 0.5);
   const days = Math.floor(minutes / 1440);
   const hours = Math.floor((minutes % 1440) / 60);
   const mins = minutes % 60;
   if (days > 0) {
-    return hours > 0 ? `${days}d ${hours}h` : `${days}d`;
+    return hours > 0 ? `${days} 天 ${hours} 小时` : `${days} 天`;
   }
   if (hours > 0) {
-    return mins > 0 ? `${hours}h ${mins}m` : `${hours}h`;
+    return mins > 0 ? `${hours} 小时 ${mins} 分钟` : `${hours} 小时`;
   }
-  return `${mins}m`;
+  return `${mins} 分钟`;
 };
 
 M.levelColor = function levelColor(level) {
