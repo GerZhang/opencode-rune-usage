@@ -4,6 +4,16 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.2.4 - 2026-12-17
+
+### Fixed
+
+- **Loads on OpenCode Rune 1.1.1**: `plugin.toml` now declares the privileged capabilities the plugin uses: `network`
+  (Console usage export over HTTPS) and `process` (PowerShell child that encrypts and decrypts the stored Console key
+  with Windows DPAPI). Rune 1.1.1 default-denies undeclared capabilities, which made the plugin show as failed in
+  Settings > Extensions > Plugins. Server reads, stores and UI services need no capability. Checked with the repository
+  checks; not yet loaded in the app.
+
 ## 0.2.3 - 2026-12-11
 
 ### Fixed
