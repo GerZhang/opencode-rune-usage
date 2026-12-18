@@ -137,7 +137,7 @@ module.exports = plugin.defineWindow((ctx) => {
     return ui.row({ align: "center" }, [
       ui.button({
         key: key,
-        icon: "window-analytics",
+        icon: "session-stats",
         text: props.compact ? undefined : speed !== undefined ? f.tps(speed) : counts,
         variant: "ghost-muted",
         size: "small",
@@ -183,7 +183,7 @@ module.exports = plugin.defineWindow((ctx) => {
     if (withTitle) {
       children.push(
         ui.row({ gap: 6, align: "center", shrink: true, minW: 0 }, [
-          ui.icon("window-analytics", { color: "icon-weak" }),
+          ui.icon("session-stats", { color: "icon-weak" }),
           ui.text(f.t("stats.title"), { size: 13, weight: "semibold", color: "text-strong", truncate: true }),
         ]),
       );
