@@ -133,19 +133,34 @@ module.exports = plugin.defineWindow((ctx) => {
     const counts = countsText(stats);
     const key = "gu-stats-" + sessionId;
     const label = speed !== undefined ? counts + " · " + f.tps(speed) : counts;
+    const open = () => {
+      popover.Toggle({ id: "stats", anchorKey: key, triggerKey: key, side: "bottom", align: "end", data: { sessionId: sessionId } });
+    };
     // The slot's root element takes the slot's own id, so the anchor (keyed) element sits inside a wrapper.
+    if (props.compact) {
+      // Compact mode is the header's 28pt square icon button; ui.button keeps its text padding without a label.
+      return ui.row({ align: "center" }, [
+        ui.iconButton({
+          key: key,
+          icon: "session-stats",
+          variant: "ghost-muted",
+          size: "large",
+          label: label,
+          help: label,
+          onPress: open,
+        }),
+      ]);
+    }
     return ui.row({ align: "center" }, [
       ui.button({
         key: key,
         icon: "session-stats",
-        text: props.compact ? undefined : speed !== undefined ? f.tps(speed) : counts,
+        text: speed !== undefined ? f.tps(speed) : counts,
         variant: "ghost-muted",
         size: "small",
         label: label,
         help: label,
-        onPress: () => {
-          popover.Toggle({ id: "stats", anchorKey: key, triggerKey: key, side: "bottom", align: "end", data: { sessionId: sessionId } });
-        },
+        onPress: open,
       }),
     ]);
   }
@@ -344,6 +359,7 @@ module.exports = plugin.defineWindow((ctx) => {
       summary.push(f.t("window." + w.key) + ": " + shownText(w, mode) + " · " + resetText(w.resetsAt, now));
     }
     const key = "gu-quota-" + (props.sessionId ?? "");
+    const compact = props.compact === true;
     const ring = ringImage(
       model.shownPercent(short, mode),
       short.level,
@@ -359,7 +375,7 @@ module.exports = plugin.defineWindow((ctx) => {
             progress: model.levelColor(short.level),
           }),
     ];
-    if (!props.compact) {
+    if (!compact) {
       children.push(
         ui.text(text, CHIP_TEXT, { color: level >= 2 ? "status-danger" : level === 1 ? "status-warning" : "text-muted" }),
       );
@@ -369,7 +385,8 @@ module.exports = plugin.defineWindow((ctx) => {
         {
           key: key,
           gap: 6,
-          px: 8,
+          // Compact mode is the header's 28pt icon button: 16pt ring + 6pt padding on each side.
+          px: compact ? 6 : 8,
           h: 28,
           radius: 6,
           align: "center",
